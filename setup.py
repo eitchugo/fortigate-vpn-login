@@ -44,7 +44,8 @@ setup(
         'beautifulsoup4==4.12.2',
         'werkzeug==2.3.6',
         'markupsafe==2.1.3',
-        'psutil==5.9.5'
+        'psutil==5.9.5',
+        'certifi==2025.1.31'
     ],
     extras_require={
         'dev': [
