@@ -12,6 +12,11 @@ from bs4 import BeautifulSoup
 from typing import Optional
 from fortigate_vpn_login import logger
 
+# User-Agent of the tunnel clients (FortiClient, openfortivpn). With SSL-VPN web mode
+# disabled the gateway answers /remote/saml/auth_id with 403 for any other agent
+# (e.g. python-requests' default), so no SVPNCOOKIE would be issued.
+TUNNEL_USER_AGENT = "Mozilla/5.0 SV1"
+
 
 class Fortigate(object):
     """
@@ -71,7 +76,8 @@ class Fortigate(object):
         Returns:
             str|Optional: The `SVPNCOOKIE` returned from the vpn server.
         """
-        response = requests.get(url=f"{self.url}/remote/saml/auth_id?id={auth_id}", timeout=10)
+        response = requests.get(url=f"{self.url}/remote/saml/auth_id?id={auth_id}",
+                                headers={"User-Agent": TUNNEL_USER_AGENT}, timeout=10)
         if response.status_code == 200:
             cookies = response.cookies.get_dict()
             logger.debug(f"Returned cookies: {cookies}")
